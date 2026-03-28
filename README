@@ -1,0 +1,75 @@
+Full names:  Abhijeet Singh, Digvijay Chauhan, Gayatri Mavani, Tilak Raj Singh
+SEAS logins: abhsingh, dchauhan, gayatrim, tilakraj 
+
+Which features did you implement? 
+  (list features, or write 'Entire project')
+  Entire Project
+
+Did you complete any extra-credit tasks? If so, which ones?
+  (list extra-credit tasks)
+  
+  Front End
+        Auto Complete using AJAX
+        eBay API
+        Google Maps API
+        Open Weather Map API
+        Spell Check (without suggestion)
+        Displaying context in web search result descriptions
+  Indexer
+        scalable and fault tolerant index server using BerkeleyDB
+  PageRank
+        pagerank with HW3 and EMR both (web graph created using EMR but further iterations were done on HW3 framework)        
+
+Does your project use any third-party components or libraries
+that were authorized by an instructor on Piazza? If so, please
+DO NOT include these components in your submission; instead,
+specify below where these components can be downloaded.
+  (list sources for any third-party components, or write 'None')
+  
+  com.google.gson (to convert json to hashmap)
+  org.json.simple.parser.JsonParser (to parse json)
+  Bootstrap for UI
+  Stanford Core NLP for lemmatization
+  Jsoup and DOM parser for HTML and XML documents respectively
+
+Please include brief instructions for running your project
+below. If you are including a separate file with instructions,
+please include the name of this file.
+  (add instructions for running the project, or file name)
+  
+  Front End Server (folder name Search Engine)
+        mvn exec:java -Dexec.mainClass="edu.upenn.cis455.JettyServer.MinimalJettyServer"
+        
+        this will start the server on port 8080
+        
+  Berkeley DB Server (for fetching pages whose content did match in search -- folder name TransferToBDB)
+  
+        mvn exec:java -Dexec.mainClass="edu.upenn.cis455.JettyServer.MinimalJettyServer" -Dexec.args="http://frontendServerIP:frontendServerPort portForThisServer"
+        
+  IndexServer (folder name DistributedSearchEngine-master)
+  
+        mvn exec:java -Dexec.mainClass="com.cis455.indexserver.jetty.JettyServer" -Dexec.args="http://frontendServerIP:frontendServerPort"
+        
+  WebCrawler
+        
+        (monitoring server)
+        sudo mvn exec:java -Dexec.mainClass="edu.upenn.cis455.JettyServer.MinimalJettyServer"
+        
+        (worker)
+        mvn exec:java -Dexec.mainClass="edu.upenn.cis455.worker.Worker" -Dexec.args="masterIP workerPort"
+
+Did you and your teammates personally write _all_ the code you 
+are submitting (other than code that was explicitly authorized
+by an instructor on Piazza)?
+  [X] Yes
+  [ ] No
+
+Did you copy any code from the Internet, or from anyone who
+was not on your team?
+  [ ] Yes
+  [X] No
+
+Did you collaborate with anyone other than your teammates on 
+this assignment?
+  [ ] Yes
+  [X] No
